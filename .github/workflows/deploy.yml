@@ -25,16 +25,19 @@ jobs:
         with:
           node-version: 22
           cache: 'npm'
+          cache-dependency-path: 'game/package-lock.json'
       - name: Install dependencies
+        working-directory: ./game
         run: npm ci
       - name: Build
+        working-directory: ./game
         run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: './game/dist'
 
   deploy:
     environment:
